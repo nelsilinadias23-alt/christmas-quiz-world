@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🎄 Christmas Quiz World – The Ultimate Christmas Challenge</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <!-- Snow Canvas -->
+  <canvas id="snow-canvas"></canvas>
+
+  <!-- Music Toggle -->
+  <button id="music-toggle" class="music-btn" title="Música natalícia">🔇</button>
+
+  <!-- ========== HOME SCREEN ========== -->
+  <section id="screen-home" class="screen active">
+    <div class="home-content">
+      <div class="logo-area">
+        <div class="logo-tree">🎄</div>
+        <h1 class="logo-title">CHRISTMAS QUIZ WORLD</h1>
+        <p class="logo-subtitle">THE ULTIMATE CHRISTMAS CHALLENGE</p>
+      </div>
+      <p class="tagline">O Natal chegou... Será que estás preparado para o desafio?</p>
+      <div class="home-buttons">
+        <button class="btn btn-primary" id="btn-start">COMEÇAR A JOGAR</button>
+        <button class="btn btn-secondary" id="btn-howto">COMO JOGAR</button>
+        <button class="btn btn-secondary" id="btn-ranking">CLASSIFICAÇÃO</button>
+      </div>
+      <div class="decorative-lights">
+        <span></span><span></span><span></span><span></span><span></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== HOW TO PLAY ========== -->
+  <section id="screen-howto" class="screen">
+    <div class="panel">
+      <h2>Como Jogar</h2>
+      <div class="howto-content">
+        <div class="howto-item">
+          <span class="howto-icon">👤</span>
+          <div>
+            <h3>Identificação</h3>
+            <p>Escolhe o teu nome/nickname e um avatar. Podes jogar sozinho ou com amigos (2-4 jogadores).</p>
+          </div>
+        </div>
+        <div class="howto-item">
+          <span class="howto-icon">🎯</span>
+          <div>
+            <h3>Modos de Jogo</h3>
+            <p><strong>Individual</strong> – Pontua o máximo possível.<br>
+            <strong>Multijogador</strong> – Turnos alternados entre amigos.<br>
+            <strong>Contra o Tempo</strong> – Tempo total limitado.<br>
+            <strong>Sobrevivência</strong> – 3 vidas. Erros eliminam vidas.<br>
+            <strong>Desafio Surpresa</strong> – Perguntas aleatórias + bónus.</p>
+          </div>
+        </div>
+        <div class="howto-item">
+          <span class="howto-icon">⚡</span>
+          <div>
+            <h3>Dificuldade & Pontuação</h3>
+            <p>Fácil (15s) · Médio (20s) · Difícil (25s) · Extremo (30s)<br>
+            Resposta correta: 100 pts + bónus de velocidade + multiplicador de sequência.</p>
+          </div>
+        </div>
+        <div class="howto-item">
+          <span class="howto-icon">🏆</span>
+          <div>
+            <h3>Ranking</h3>
+            <p>Os teus melhores resultados ficam gravados localmente. Compete pelo Top 10!</p>
+          </div>
+        </div>
+      </div>
+      <button class="btn btn-primary" id="btn-howto-back">VOLTAR</button>
+    </div>
+  </section>
+
+  <!-- ========== SETUP / PLAYER ========== -->
+  <section id="screen-setup" class="screen">
+    <div class="panel setup-panel">
+      <h2>Preparar o Jogo</h2>
+
+      <div class="setup-section">
+        <h3>Modo de Jogo</h3>
+        <div class="mode-grid" id="mode-grid">
+          <button class="mode-card selected" data-mode="individual">
+            <span class="mode-icon">🧍</span>
+            <span>Individual</span>
+          </button>
+          <button class="mode-card" data-mode="multi">
+            <span class="mode-icon">👥</span>
+            <span>Multijogador</span>
+          </button>
+          <button class="mode-card" data-mode="time">
+            <span class="mode-icon">⏱️</span>
+            <span>Contra o Tempo</span>
+          </button>
+          <button class="mode-card" data-mode="survival">
+            <span class="mode-icon">❤️</span>
+            <span>Sobrevivência</span>
+          </button>
+          <button class="mode-card" data-mode="surprise">
+            <span class="mode-icon">🎲</span>
+            <span>Desafio Surpresa</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="setup-section" id="players-section">
+        <h3>Jogadores</h3>
+        <div id="players-list"></div>
+        <button class="btn btn-small" id="btn-add-player" style="display:none">+ Adicionar Jogador</button>
+      </div>
+
+      <div class="setup-section">
+        <h3>Dificuldade</h3>
+        <div class="diff-grid" id="diff-grid">
+          <button class="diff-btn selected" data-diff="easy">Fácil<br><small>15s</small></button>
+          <button class="diff-btn" data-diff="medium">Médio<br><small>20s</small></button>
+          <button class="diff-btn" data-diff="hard">Difícil<br><small>25s</small></button>
+          <button class="diff-btn" data-diff="extreme">Extremo<br><small>30s</small></button>
+        </div>
+      </div>
+
+      <div class="setup-section">
+        <h3>Categoria</h3>
+        <div class="cat-grid" id="cat-grid"></div>
+      </div>
+
+      <div class="setup-actions">
+        <button class="btn btn-secondary" id="btn-setup-back">VOLTAR</button>
+        <button class="btn btn-primary" id="btn-start-game">INICIAR DESAFIO</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== GAME SCREEN ========== -->
+  <section id="screen-game" class="screen">
+    <div class="game-header">
+      <div class="game-info">
+        <span id="game-player-name">Jogador</span>
+        <span id="game-lives" class="lives"></span>
+      </div>
+      <div class="game-score-box">
+        <span class="score-label">Pontos</span>
+        <span id="game-score">0</span>
+      </div>
+      <div class="game-timer-box">
+        <span id="timer-display">15</span>
+        <div class="timer-bar"><div id="timer-fill"></div></div>
+      </div>
+    </div>
+
+    <div class="progress-bar-container">
+      <div id="progress-fill"></div>
+      <span id="progress-text">1 / 10</span>
+    </div>
+
+    <div class="question-card" id="question-card">
+      <div class="q-category" id="q-category">Categoria</div>
+      <h2 class="q-text" id="q-text">Pergunta aparece aqui</h2>
+      <div class="options" id="options-container"></div>
+      <div class="feedback" id="feedback" style="display:none">
+        <div class="feedback-icon" id="feedback-icon"></div>
+        <p id="feedback-text"></p>
+        <p id="feedback-explain" class="explain"></p>
+      </div>
+    </div>
+
+    <div class="streak-indicator" id="streak-indicator" style="display:none">
+      🔥 Sequência x<span id="streak-count">1</span>
+    </div>
+  </section>
+
+  <!-- ========== RESULTS SCREEN ========== -->
+  <section id="screen-results" class="screen">
+    <div class="panel results-panel">
+      <div class="results-header">
+        <div class="results-medal" id="results-medal">🏆</div>
+        <h2 id="results-title">Lenda do Natal!</h2>
+        <p id="results-message">Desempenho épico!</p>
+      </div>
+      <div class="results-stats">
+        <div class="stat">
+          <span class="stat-value" id="res-score">0</span>
+          <span class="stat-label">Pontuação</span>
+        </div>
+        <div class="stat">
+          <span class="stat-value" id="res-percent">0%</span>
+          <span class="stat-label">Acertos</span>
+        </div>
+        <div class="stat">
+          <span class="stat-value" id="res-correct">0</span>
+          <span class="stat-label">Certas</span>
+        </div>
+        <div class="stat">
+          <span class="stat-value" id="res-wrong">0</span>
+          <span class="stat-label">Erradas</span>
+        </div>
+      </div>
+      <div class="results-rank" id="results-rank-info"></div>
+      <div class="results-actions">
+        <button class="btn btn-primary" id="btn-play-again">JOGAR NOVAMENTE</button>
+        <button class="btn btn-secondary" id="btn-new-category">OUTRA CATEGORIA</button>
+        <button class="btn btn-secondary" id="btn-view-ranking">VER CLASSIFICAÇÃO</button>
+        <button class="btn btn-ghost" id="btn-home">INÍCIO</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== RANKING SCREEN ========== -->
+  <section id="screen-ranking" class="screen">
+    <div class="panel ranking-panel">
+      <h2>🏆 Classificação</h2>
+      <p class="ranking-sub">Top 10 – Guardado localmente no teu dispositivo</p>
+      <div class="ranking-list" id="ranking-list">
+        <!-- filled by JS -->
+      </div>
+      <button class="btn btn-primary" id="btn-ranking-back">VOLTAR</button>
+    </div>
+  </section>
+
+  <!-- Multiplayer Turn Overlay -->
+  <div id="turn-overlay" class="overlay" style="display:none">
+    <div class="overlay-content">
+      <h2 id="turn-name">É a vez de...</h2>
+      <p>Prepara-te!</p>
+      <button class="btn btn-primary" id="btn-turn-ready">ESTOU PRONTO</button>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <p>Projeto desenvolvido por <strong>Alunos de Técnico de Organização de Eventos</strong> &amp; <strong>EPSCMAH</strong></p>
+  </footer>
+
+  <script src="questions.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
